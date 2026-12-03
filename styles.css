@@ -87,10 +87,9 @@ p { margin: 0 0 1em; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); }
-.brand__mark { width: 42px; height: 42px; }
-.brand__text { font: 600 1.35rem/1 var(--font-head); letter-spacing: -.02em; }
-.brand__text strong { font-weight: 800; color: var(--sun-dk); }
-.brand--light { color: #fff; }
+.brand__logo { display: block; height: 60px; width: auto; }
+@media (max-width: 480px) { .brand__logo { height: 50px; } }
+.footer .brand__logo { height: 64px; }
 
 .nav { display: flex; align-items: center; gap: 1.8rem; }
 .nav a:not(.btn) { text-decoration: none; font-weight: 500; color: var(--ink); position: relative; }
@@ -320,7 +319,6 @@ p { margin: 0 0 1em; }
 .header { background: rgb(11 11 11 / .92); border-bottom: 1px solid rgb(212 175 55 / .2); }
 .header.is-scrolled { border-color: rgb(212 175 55 / .35); box-shadow: 0 10px 30px -18px rgb(0 0 0 / .8); }
 .brand { color: #fff; }
-.brand__text strong { background: var(--gold-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav a:not(.btn) { color: #ecebe7; }
 .nav a:not(.btn):hover { color: var(--teal); }
 .nav a:not(.btn)::after { background: var(--gold-grad); }
