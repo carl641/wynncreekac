@@ -93,6 +93,43 @@ if ("IntersectionObserver" in window) {
   setTimeout(() => requestAnimationFrame(step), 600);
 })();
 
+// Hero background slider (crossfades every 5s, like the current site)
+(function heroSlider() {
+  const slides = [...document.querySelectorAll(".hero__slide")];
+  const dotsWrap = document.querySelector(".hero__dots");
+  if (slides.length < 2 || !dotsWrap) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const interval = 5000;
+  let current = 0;
+  let timer;
+
+  const dots = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Show image ${i + 1} of ${slides.length}`);
+    b.addEventListener("click", () => { go(i); restart(); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function go(i) {
+    slides[current].classList.remove("is-active");
+    dots[current].removeAttribute("aria-current");
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add("is-active");
+    dots[current].setAttribute("aria-current", "true");
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!reduce) timer = setInterval(() => go(current + 1), interval);
+  }
+
+  go(0);
+  restart();
+  document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(timer) : restart()));
+})();
+
 // Service links pre-select the form dropdown
 const serviceSelect = document.getElementById("service");
 document.querySelectorAll("[data-service]").forEach((a) =>
