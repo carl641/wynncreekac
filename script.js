@@ -77,7 +77,6 @@ if ("IntersectionObserver" in window) {
     tempEl.textContent = temp;
     humEl.textContent = `${Math.round(78 - 28 * t)}%`;
     fill.style.strokeDashoffset = circ * (1 - (0.25 + 0.6 * t));
-    fill.style.stroke = t < 0.5 ? "#ff8a3d" : "#67d4d0";
   };
 
   if (reduce) return render(1);
