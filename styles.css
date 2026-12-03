@@ -114,6 +114,27 @@ p { margin: 0 0 1em; }
     radial-gradient(700px 500px at 10% 100%, rgb(212 175 55 / .22), transparent 60%),
     linear-gradient(180deg, #fff, #fff);
 }
+/* Hero background slider */
+.hero__slides { position: absolute; inset: 0; z-index: 0; }
+.hero__slides::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / .9) 0%, rgb(0 0 0 / .7) 50%, rgb(0 0 0 / .45) 100%);
+}
+.hero__slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 6s ease-out;
+}
+.hero__slide.is-active { opacity: 1; transform: scale(1); }
+.hero__grid { position: relative; z-index: 1; }
+.hero__dots { position: absolute; z-index: 2; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; gap: .5rem; }
+.hero__dots button {
+  width: 12px; height: 12px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgb(255 255 255 / .8); background: transparent; transition: background .2s, transform .2s;
+}
+.hero__dots button[aria-current="true"] { background: var(--teal); border-color: var(--teal); transform: scale(1.15); }
+.hero__dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 .hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 2.2rem; }
 .trust { list-style: none; padding: 0; margin: 0; display: flex; gap: 2.2rem; flex-wrap: wrap; }
@@ -342,6 +363,7 @@ p { margin: 0 0 1em; }
 .thermo { background: linear-gradient(160deg, #1a1a1a, #0b0b0b); border: 1px solid rgb(212 175 55 / .35); box-shadow: 0 30px 70px -25px rgb(0 0 0 / .9), 0 0 0 1px rgb(0 0 0 / .4); }
 .dial-fill { stroke: url(#goldDial); }
 .waves { display: none; }
+.hero .sun { display: none; } /* the photo slider replaces the decorative sun */
 
 /* Gold strip & sections */
 .strip { background: var(--gold-grad); background-size: 200% auto; color: #0b0b0b; }
